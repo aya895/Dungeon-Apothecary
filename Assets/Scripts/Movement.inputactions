@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "name": "MyInput",
+    "name": "Movement",
     "maps": [
         {
             "name": "PlayerMovement",
