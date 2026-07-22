@@ -1,0 +1,63 @@
+{
+    "version": 1,
+    "name": "MyInteract",
+    "maps": [
+        {
+            "name": "PlayerInteract",
+            "id": "9ac648b5-91f0-49b2-bcb7-d652fa3d730e",
+            "actions": [
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "04530408-7462-4eea-87bc-19b1e5ca720f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f01d16df-5c76-4a47-9ed2-3fc51a52f588",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "PlayerDropItem",
+            "id": "af3a0780-a5e7-43dd-8709-02227f681252",
+            "actions": [
+                {
+                    "name": "DropItem",
+                    "type": "Button",
+                    "id": "e417c05e-5194-4aad-b239-cc84fe08e9dd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "ffc21764-9824-4449-b09f-c3011f37fe35",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DropItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
