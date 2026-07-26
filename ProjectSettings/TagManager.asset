@@ -9,6 +9,7 @@ TagManager:
   - CraftingTable
   - Chests
   - Basket
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -16,8 +17,8 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - Enemy
+  - Bound
   - 
   - 
   - 

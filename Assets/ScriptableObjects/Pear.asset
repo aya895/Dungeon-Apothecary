@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Pear
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptableObject
   itemName: Pear
-  sprite: {fileID: 3882356277899929110, guid: da259bc373882a54e89ed8e3b59ab771, type: 3}
+  sprite: {fileID: 1537633965171636315, guid: 36dda3beeadddb6498c3e71ce5d88bc8, type: 3}
   itemType: Ingredient

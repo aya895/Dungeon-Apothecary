@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Apple
   m_EditorClassIdentifier: Assembly-CSharp::ItemObject
   itemName: Apple
-  sprite: {fileID: -8534173848181619819, guid: da259bc373882a54e89ed8e3b59ab771, type: 3}
+  sprite: {fileID: 8371710790173870594, guid: 36dda3beeadddb6498c3e71ce5d88bc8, type: 3}
   itemType: Ingredient

@@ -1,11 +1,24 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+//public enum ItemType
+//{
+//    Pear,
+//    Apple,
+//    BluePotion,
+//    OrangePotion,
+//}
+
 public class PlayerPocket : MonoBehaviour
 {
+    public static PlayerPocket instance { get; private set; }
+
+    public static event Action OnItemPicked;
+    public static event Action OnItemRemoved;
+
     [SerializeField]
     public List<ItemScriptableObject> items = new List<ItemScriptableObject>(); 
-    public static PlayerPocket instance; 
 
     private void Awake()
     {
@@ -18,10 +31,29 @@ public class PlayerPocket : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    public void CraftItem(CureScriptableObject item) 
+    { 
+        RemoveItem();
+        RemoveItem();
+        AddCure(item);
+    }
 
     public void AddItem(ItemScriptableObject item)
     {
-        items.Add(item);
+        if(item != null)
+        {
+            items.Add(item);
+            OnItemPicked?.Invoke();
+        }
+    }
+
+    public void AddCure(CureScriptableObject item)
+    {
+        if(item != null)
+        {
+            items.Add(item);
+            OnItemPicked?.Invoke();
+        }
     }
 
     public void RemoveItem() 
@@ -36,5 +68,7 @@ public class PlayerPocket : MonoBehaviour
         {
             items.RemoveAt(0);
         }
+        OnItemRemoved?.Invoke();
     }
+
 }

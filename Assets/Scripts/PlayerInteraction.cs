@@ -18,6 +18,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        // press E to interact text + basket exception
         IInteractible interactible = collision.GetComponent<IInteractible>();
 
         if (interactible != null)
@@ -28,6 +29,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
+        // pressinteract text empty/inactive
         IInteractible interactible = collision.GetComponent<IInteractible>();
 
         if (interactible != null && interactible == currentInteractible)
@@ -39,6 +41,7 @@ public class PlayerInteraction : MonoBehaviour
     // Called by GameInputManager when E or Q pressed
     public void interact()
     {
+        Debug.Log("Player interaction works");
         if (currentInteractible != null)
         {
             currentInteractible.interact();
