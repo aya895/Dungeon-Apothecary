@@ -34,8 +34,8 @@ public class PocketUI : MonoBehaviour
         PlayerPocket.OnItemRemoved -= RemoveSlots;
     }
 
-    void Update()
-    {
+    //void Update()
+    //{
         //if (PlayerPocket.instance != null && PlayerPocket.instance.items.Count > 0)
         //{
             //    if (PlayerPocket.instance.items[0] != null)
@@ -60,7 +60,7 @@ public class PocketUI : MonoBehaviour
             //    }
         //}
 
-    }
+    //}
 
     private void UpdateSlots()
     {

@@ -5,6 +5,7 @@ using UnityEngine;
 public class CraftingTable : MonoBehaviour, IInteractible
 {
     private Animator animator;
+    public GameObject interactText { get; set; }
 
     [Header ("ingredients")]
     [SerializeField] private ItemScriptableObject apple;
@@ -20,6 +21,13 @@ public class CraftingTable : MonoBehaviour, IInteractible
     void Start()
     {
         animator = GetComponent<Animator> ();
+
+        Transform textTransform = transform.Find("Canvas/InteractText");
+        if (textTransform != null)
+        {
+            interactText = textTransform.gameObject;
+            interactText.SetActive(false);
+        }
     }
 
     public void interact()
@@ -67,5 +75,15 @@ public class CraftingTable : MonoBehaviour, IInteractible
                 Debug.Log("Bro thats not a thing to craft ._.");
             }
         }
+    }
+
+    public void showInteractText()
+    {
+        interactText.SetActive(true);
+    }
+
+    public void hideInteractText()
+    {
+        interactText.SetActive(false);
     }
 }

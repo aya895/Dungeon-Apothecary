@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: ArcaneElixir
   sprite: {fileID: -4732558006362748134, guid: 36dda3beeadddb6498c3e71ce5d88bc8, type: 3}
   itemType: Cure
-  requiredFor: MonsterC
+  requiredFor: Monster3

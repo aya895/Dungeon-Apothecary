@@ -1,19 +1,37 @@
 using UnityEngine;
 
-public class Basket : MonoBehaviour, IInteractible
+public class Basket : MonoBehaviour, IDropable
 {
+    public GameObject dropText { get; set; }
 
-    public void interact()
+
+    void Start()
     {
-        DropItem();
-    } 
+        Transform textTransform = transform.Find("Canvas/InteractText");
+        if (textTransform != null)
+        {
+            dropText = textTransform.gameObject;
+            dropText.SetActive(false);
+        }
+    }
 
-    private void DropItem()
+    public void dropItem()
     {
         if(PlayerPocket.instance.items.Count > 0)
         {
             PlayerPocket.instance.RemoveItem();
         }
     }
-    
+
+    public void showDropText()
+    {
+        dropText.SetActive(true);
+    }
+
+    public void hideDropText()
+    {
+        dropText.SetActive(false);
+    }
+
+
 }

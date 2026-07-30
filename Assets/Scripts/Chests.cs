@@ -12,6 +12,7 @@ public class Chests : MonoBehaviour, IInteractible
 {
     public ChestType type;
     public ItemScriptableObject ingredient;
+    public GameObject interactText { get; set; }
     private SpriteRenderer renderer; // temporary till chest animation is made :)
     public Sprite openChest;
     public Sprite original;
@@ -21,6 +22,13 @@ public class Chests : MonoBehaviour, IInteractible
     void Start()
     {
         renderer = GetComponent<SpriteRenderer>();
+
+        Transform textTransform = transform.Find("Canvas/InteractText");
+        if (textTransform != null)
+        {
+            interactText = textTransform.gameObject;
+            interactText.SetActive(false);
+        }
     }
 
     public void interact() { 
@@ -41,6 +49,18 @@ public class Chests : MonoBehaviour, IInteractible
             }
         }
     }
+
+    public void showInteractText()
+    {
+        interactText.SetActive(true);
+    }
+
+    public void hideInteractText()
+    {
+        interactText.SetActive(false);
+    }
+
+
     private IEnumerator RefillTime(float i)
     {
         renderer.sprite = openChest;

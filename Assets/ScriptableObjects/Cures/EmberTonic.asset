@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: EmberTonic
   sprite: {fileID: 3154004883392992693, guid: 6634a5bdb5ef150429c3146b152ff4eb, type: 3}
   itemType: Cure
-  requiredFor: MonsterB
+  requiredFor: Monster2

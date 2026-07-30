@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: FrostRemedy
   sprite: {fileID: -7781786892776311818, guid: 69ef403ed6d5a4d41a6d533bfded2cec, type: 3}
   itemType: Cure
-  requiredFor: MonsterA
+  requiredFor: Monster1

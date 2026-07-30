@@ -2,13 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-//public enum ItemType
-//{
-//    Pear,
-//    Apple,
-//    BluePotion,
-//    OrangePotion,
-//}
 
 public class PlayerPocket : MonoBehaviour
 {
@@ -67,6 +60,21 @@ public class PlayerPocket : MonoBehaviour
         else
         {
             items.RemoveAt(0);
+        }
+        OnItemRemoved?.Invoke();
+    }
+
+    public void RemoveSpecific(CureScriptableObject item)
+    {
+        if (items[0] == item)
+        {
+            items.RemoveAt(0);
+            //items[0] = items[1]; // swapping items
+            //items[1] = null;
+        }
+        else
+        {
+            items.RemoveAt(1);
         }
         OnItemRemoved?.Invoke();
     }

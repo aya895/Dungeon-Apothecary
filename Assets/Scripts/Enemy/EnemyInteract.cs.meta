@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: be52dd747feae9c4c859848cc8f0dfe5
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - frostRemedy: {fileID: 11400000, guid: d1af7cf0d4da91943813b2eddd70f028, type: 2}
+  - arcaneElixir: {fileID: 11400000, guid: d1962048a8a284a4a8d80e8af7589c38, type: 2}
+  - emberTonic: {fileID: 11400000, guid: bbde6ef4d8c1a0441ba9b7bf5cf67863, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

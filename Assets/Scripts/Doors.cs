@@ -3,10 +3,13 @@ using UnityEngine;
 public class Doors : MonoBehaviour
 {
     private Animator animator;
+    private Collider2D collider;
 
     void Start()
     {
+
         animator = GetComponent<Animator>();
+        collider = GetComponent<Collider2D>();
     }
 
 
@@ -15,7 +18,7 @@ public class Doors : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy"))
         {
             animator.SetBool("EnemyEnter", true);
-            collision.collider.enabled = false;
+            collider.enabled = false;
         }        
     }
 }
