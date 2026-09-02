@@ -3,13 +3,13 @@ using Pathfinding;
 
 public class ChasingState : EnemyState
 {
-    private float chaseRadius = 6f;
+    private float chaseRadius = 8f;
     private bool hasExitedChase = false; // chase cannot happen if in exit chase
 
     private AIPath aiPath;
     private AIDestinationSetter destinationSetter;
 
-    public ChasingState(EnemyInteract enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
+    public ChasingState(Enemy enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
 
     public override void EnterState()
     {
@@ -36,7 +36,7 @@ public class ChasingState : EnemyState
 
     public override void ExitState()
     {
-        if(EnemyStateMachine.chasingEnemies < 1)
+        if(EnemyStateMachine.chasingEnemies > 0)
         {
             EnemyStateMachine.chasingEnemies--;
         }

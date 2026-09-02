@@ -10,6 +10,8 @@ TagManager:
   - Chests
   - Basket
   - Enemy
+  - Exit_Door
+  - Traps
   layers:
   - Default
   - TransparentFX
@@ -23,7 +25,7 @@ TagManager:
   - CraftingTable
   - Basket
   - Chests
-  - 
+  - Player
   - 
   - 
   - 

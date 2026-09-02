@@ -1,12 +1,11 @@
-using UnityEditor.AnimatedValues;
 using UnityEngine;
 
 public class EnemyState
 {
-    protected EnemyInteract enemy;
+    protected Enemy enemy;
     protected EnemyStateMachine enemyState;
 
-    public EnemyState(EnemyInteract enemy, EnemyStateMachine enemyState)
+    public EnemyState(Enemy enemy, EnemyStateMachine enemyState)
     {
         this.enemy = enemy;
         this.enemyState = enemyState;

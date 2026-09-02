@@ -70,6 +70,7 @@ public class CraftingTable : MonoBehaviour, IInteractible
                     animator.SetTrigger("Craft");
                 }
             }
+         
             else
             {
                 Debug.Log("Bro thats not a thing to craft ._.");

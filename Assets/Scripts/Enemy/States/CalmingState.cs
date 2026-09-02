@@ -5,11 +5,12 @@ public class CalmingState : EnemyState
     private float calmDuration = 1.5f;
     private bool hasExited = false;
 
-    public CalmingState(EnemyInteract enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
+    public CalmingState(Enemy enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
 
     public override void EnterState()
     {
         enemy.animator.Play("Healed");
+        enemy.floatingCure.gameObject.SetActive(false);
         calmDuration = 1.5f;
         hasExited = false;
 
@@ -18,7 +19,14 @@ public class CalmingState : EnemyState
         if (aiPath != null) aiPath.canMove = false;
 
         var movement = enemy.GetComponent<EnemyMovement>();
-        if (movement != null) movement.StopChasing();
+        //if (movement != null) 
+        //{
+        //    movement.StopChasing();            
+        //}
+        if (movement != null && SpawnManager.Instance != null)
+        {
+            SpawnManager.Instance.HandleEnemyLine(movement, movement.isRightSide);
+        }
     }
 
     public override void UpdateState()

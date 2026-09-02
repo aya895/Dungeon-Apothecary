@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
+
 public enum ChestType
 {
     Pear,
@@ -13,6 +15,9 @@ public class Chests : MonoBehaviour, IInteractible
     public ChestType type;
     public ItemScriptableObject ingredient;
     public GameObject interactText { get; set; }
+    public GameObject floatingSprite;
+    public Slider fillSlider;
+
     private SpriteRenderer renderer; // temporary till chest animation is made :)
     public Sprite openChest;
     public Sprite original;
@@ -28,6 +33,20 @@ public class Chests : MonoBehaviour, IInteractible
         {
             interactText = textTransform.gameObject;
             interactText.SetActive(false);
+        }
+
+        if(fillSlider != null)
+        {
+            fillSlider.gameObject.SetActive(false);
+        }
+    }
+
+    void Update()
+    {
+        if(!refilled && 
+            fillSlider != null && fillSlider.value < fillSlider.maxValue)
+        {
+            fillSlider.value += Time.deltaTime;
         }
     }
 
@@ -61,11 +80,23 @@ public class Chests : MonoBehaviour, IInteractible
     }
 
 
-    private IEnumerator RefillTime(float i)
+    private IEnumerator RefillTime(float time)
     {
+        floatingSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.2f);
+        //fillSlider.gameObject.SetActive(true);
+        //fillSlider.value = 0;
+        if (fillSlider != null)
+        {
+            fillSlider.maxValue = time;
+            fillSlider.value = 0f;
+            fillSlider.gameObject.SetActive(true);
+        }
         renderer.sprite = openChest;
-        yield return new WaitForSeconds(i);
+        yield return new WaitForSeconds(time);
+
         refilled = true;
         renderer.sprite = original;
+        fillSlider.gameObject.SetActive(false);
+        floatingSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
     }
 }

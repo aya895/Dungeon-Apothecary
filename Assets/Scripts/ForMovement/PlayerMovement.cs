@@ -3,16 +3,17 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    // from what i understand, the direction vector stores the input, rb is the forward direction in the movement's diretion
     private Rigidbody2D rb;
     private Vector2 direction;
     private float speed = 5f;
     private bool flipped = false;
+    private Animator animator;
 
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();        
     }
 
     private void OnMove(InputValue value)
@@ -21,9 +22,17 @@ public class PlayerMovement : MonoBehaviour
     }
  
 
-    // better cuz its called at fixed time intervals rather than every frame
     private void FixedUpdate()
     {
+        if(direction != Vector2.zero)
+        {
+            animator.SetBool("isMoving", true);
+        }
+        else
+        {
+            animator.SetBool("isMoving", false);
+        }
+
         rb.linearVelocity = direction * speed;
 
         if(direction.x < 0 && !flipped)

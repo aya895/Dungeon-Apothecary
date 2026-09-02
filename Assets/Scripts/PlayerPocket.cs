@@ -69,8 +69,6 @@ public class PlayerPocket : MonoBehaviour
         if (items[0] == item)
         {
             items.RemoveAt(0);
-            //items[0] = items[1]; // swapping items
-            //items[1] = null;
         }
         else
         {
