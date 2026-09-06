@@ -119,9 +119,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 2
   stopPoint: 5
+  lineSpacing: 1
   arrivalEpsilon: 0.1
   hasReachedStopPoint: 0
   isRightSide: 0
+  leftLine: 0
 --- !u!95 &4707143483800013478
 Animator:
   serializedVersion: 7
@@ -752,7 +754,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &3034904293715017218
 MonoBehaviour:

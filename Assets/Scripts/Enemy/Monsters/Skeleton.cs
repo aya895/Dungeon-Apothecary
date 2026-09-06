@@ -1,6 +1,4 @@
 using System.Linq;
-using Unity.VisualScripting;
-using UnityEditorInternal;
 using UnityEngine;
 
 public class Skeleton : Enemy

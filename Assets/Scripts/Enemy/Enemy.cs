@@ -1,5 +1,4 @@
 using System;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,16 +6,13 @@ public class Enemy : MonoBehaviour, IInteractible
 {
     public static event Action<Transform> OnPlayerDamaged;
     public static event Action OnMonsterHealed;
+    public static event Action OnMonsterTrapDeath;
 
+
+    // all public for other scripts to access
     public GameObject interactText { get; set; }
     public Slider patienceSlider;
     public Image floatingCure;
-
-
-    //[Header("Cures")]
-    //[SerializeField] private CureScriptableObject frostRemedy;
-    //[SerializeField] private CureScriptableObject arcaneElixir;
-    //[SerializeField] private CureScriptableObject emberTonic;
 
     public EnemyStateMachine stateMachine;
     public Animator animator;
@@ -74,8 +70,8 @@ public class Enemy : MonoBehaviour, IInteractible
 
     public virtual void interact()
     {
-
-        if (PlayerPocket.instance != null && stateMachine.currentState != calmState && stateMachine.currentState != exitState) {
+        if (PlayerPocket.instance != null && stateMachine.currentState != calmState && stateMachine.currentState != exitState
+            && stateMachine.currentState != angryState) {
 
             var pocket = PlayerPocket.instance;
             string monsterName = gameObject.name.Replace("(Clone)", "").Trim(); // removing the (clone) in enemy name for efficient comparing 
@@ -155,15 +151,17 @@ public class Enemy : MonoBehaviour, IInteractible
             if (isHealed)
             {
                 Debug.Log("Enemy healed");
-                //pocket.RemoveSpecific(arcaneElixir);
                 stateMachine.ChangeState(calmState);
                 OnMonsterHealed?.Invoke();
             }
             else
             {
                 Debug.Log("Wrong cure!!");
-                stateMachine.ChangeState(angryState);
                 OnPlayerDamaged?.Invoke(transform);
+                if (stateMachine.currentState != chaseState)
+                {
+                    stateMachine.ChangeState(angryState);
+                }
             }
         }
     }
@@ -208,6 +206,7 @@ public class Enemy : MonoBehaviour, IInteractible
         if (collision.gameObject.CompareTag("Traps"))
         {
             Destroy(gameObject);
+            OnMonsterTrapDeath?.Invoke();
             // add a different particle 
         }
     }

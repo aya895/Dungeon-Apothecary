@@ -24,7 +24,7 @@ public class PlayerInteraction : MonoBehaviour
         IInteractible interactible = collision.GetComponent<IInteractible>();
         IDropable dropable = collision.GetComponent<IDropable>();
 
-        if (interactible != null)
+        if (interactible != null && currentInteractible == null)
         {
             currentInteractible = interactible;
             currentInteractible.showInteractText();

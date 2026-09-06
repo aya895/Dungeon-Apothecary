@@ -17,6 +17,13 @@ public class ChasingState : EnemyState
         hasExitedChase = false;
         EnemyStateMachine.chasingEnemies++;
 
+        // free the line slot in queue
+        var movement = enemy.GetComponent<EnemyMovement>();
+        if (movement != null)
+        {
+            movement.LeaveLine();
+        }
+
         // Get A* Pathfinding Components
         aiPath = enemy.GetComponent<AIPath>();
         destinationSetter = enemy.GetComponent<AIDestinationSetter>();
@@ -46,6 +53,9 @@ public class ChasingState : EnemyState
             aiPath.canMove = false;
             aiPath.enabled = false;
         }
+
+        var rb = enemy.GetComponent<Rigidbody2D>(); // stop any velocity
+        if (rb != null) rb.linearVelocity = Vector2.zero;
     }
 
     public override void UpdateState()

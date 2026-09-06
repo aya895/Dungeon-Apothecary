@@ -5,7 +5,7 @@ using UnityEngine;
 public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance { get; private set; }
-    public float spawnPosx = 20f;
+    public float spawnPosx = 15f;
     public float spawnPosy = -0.2f;
 
     public GameObject[] enemies;
@@ -14,6 +14,9 @@ public class SpawnManager : MonoBehaviour
     private int maxLineSize = 5;
     private List<EnemyMovement> rightLine = new List<EnemyMovement>();
     private List<EnemyMovement> leftLine = new List<EnemyMovement>();
+
+    [SerializeField] private int maxTotalEnemies = 12;
+    private int totalActiveEnemies = 0;
 
     void Awake()
     {
@@ -65,6 +68,9 @@ public class SpawnManager : MonoBehaviour
             {
                 leftLine.Add(movement);
             }
+
+            totalActiveEnemies++;
+            RecalculateLine(isRightSide);
         }
     }
 
@@ -73,11 +79,19 @@ public class SpawnManager : MonoBehaviour
         var line = isRightSide ? rightLine : leftLine;
         line.Remove(enemy);
 
-        if (line.Count > 0)
-        {
-            line[0].ResumeMovement();
-        }
+        RecalculateLine(isRightSide);
+    }
 
+    private void RecalculateLine(bool isRightSide)
+    {
+        var line = isRightSide ? rightLine : leftLine;
+        for (int i = 0; i < line.Count; i++)
+        {
+            if (line[i] != null)
+            {
+                line[i].SetQueueIndex(i);
+            }
+        }
     }
 
     private IEnumerator SpawnTimer(float spawnTime)
@@ -90,5 +104,10 @@ public class SpawnManager : MonoBehaviour
     {
         var line = isRightSide ? rightLine : leftLine;
         return line.Count > 0 && line[0] == enemy;
+    }
+
+    public void NotifyEnemyDestroyed()
+    {
+        totalActiveEnemies = Mathf.Max(0, totalActiveEnemies - 1);
     }
 }

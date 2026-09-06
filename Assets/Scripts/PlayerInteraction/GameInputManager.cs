@@ -10,6 +10,8 @@ public class GameInputManager : MonoBehaviour
 
     public static event Action OnInteract;
     public static event Action OnDrop;
+    public static event Action OnRecipePressed;
+    public static event Action OnPausePressed;
 
 
     void Awake()
@@ -26,12 +28,16 @@ public class GameInputManager : MonoBehaviour
         interact.Enable();
         interact.PlayerInteract.Interact.performed += InteractPerformed;
         interact.PlayerDropItem.DropItem.performed += DropPerformed;
+        interact.RecipeMenuToggle.RecipeToggle.performed += RecipeMenuTogglePerformed;
+        interact.PauseScreenToggle.PauseToggle.performed += PauseScreenTogglePerformed;
     }
 
     private void OnDisable()
     {
         interact.PlayerInteract.Interact.performed -= InteractPerformed;
         interact.PlayerDropItem.DropItem.performed -= DropPerformed;
+        interact.RecipeMenuToggle.RecipeToggle.performed -= RecipeMenuTogglePerformed;
+        interact.PauseScreenToggle.PauseToggle.performed -= PauseScreenTogglePerformed;
         interact.Disable();
     }
 
@@ -47,6 +53,22 @@ public class GameInputManager : MonoBehaviour
         if (context.performed)
         {
             OnDrop?.Invoke();
+        }
+    }
+
+    private void RecipeMenuTogglePerformed(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            OnRecipePressed?.Invoke();
+        }
+    }
+
+    private void PauseScreenTogglePerformed(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            OnPausePressed?.Invoke();
         }
     }
 

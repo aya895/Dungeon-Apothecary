@@ -5,11 +5,10 @@ using UnityEngine;
 
 public class HealthController : MonoBehaviour
 {
-
+    public static int currentHearts;
     // event to notify game manager on death
     public static event Action OnPlayerDeath;
-
-    public static int currentHearts;
+    public static event Action OnHealthChanged;
 
     private float iframesDuration = 1f;
     private int numOfFlashes = 5;
@@ -21,7 +20,6 @@ public class HealthController : MonoBehaviour
     private Rigidbody2D rb;
     private PlayerMovement playerMovement;
 
-
     private void OnEnable()
     {
         Enemy.OnPlayerDamaged += takeDamage;
@@ -32,9 +30,13 @@ public class HealthController : MonoBehaviour
         Enemy.OnPlayerDamaged -= takeDamage;
     }
 
-    void Start()
+    void Awake()
     {
         currentHearts = 3;
+    }
+
+    void Start()
+    {
         rendrer = GetComponent<SpriteRenderer>();
         impulseSource = GetComponent<CinemachineImpulseSource>();
         rb = GetComponent<Rigidbody2D>();
@@ -47,6 +49,14 @@ public class HealthController : MonoBehaviour
         if (isDamaged) return;
 
         currentHearts--;
+
+        if (currentHearts == 0)
+        {
+            PlayerDeath();
+            return;
+        }
+
+        OnHealthChanged?.Invoke();
         StartCoroutine(invurnerability());
 
         // Apply Knockback
@@ -63,12 +73,25 @@ public class HealthController : MonoBehaviour
 
     }
 
+    private void PlayerDeath()
+    {
+        playerMovement.enabled = false;
+        playerMovement.animator.SetBool("isDead", true);
+    }
+
+    // Called directly by the Animator Event on the last frame
+
+    public void OnDeathAnimationComplete()
+    {
+        OnPlayerDeath?.Invoke();
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if ((collision.gameObject.name.Contains("Flames") ||
             collision.gameObject.name.Contains("Arrows")) && !isDamaged)
         {
-            takeDamage(collision.transform);            
+            takeDamage(collision.transform);
         }
     }
 

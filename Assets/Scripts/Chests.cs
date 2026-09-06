@@ -12,21 +12,19 @@ public enum ChestType
 
 public class Chests : MonoBehaviour, IInteractible
 {
-    public ChestType type;
-    public ItemScriptableObject ingredient;
     public GameObject interactText { get; set; }
-    public GameObject floatingSprite;
-    public Slider fillSlider;
+    [SerializeField] private ChestType type;
+    [SerializeField] private ItemScriptableObject ingredient;
+    [SerializeField] private GameObject floatingSprite;
+    [SerializeField] private Slider fillSlider;
+    private Animator animator;
 
-    private SpriteRenderer renderer; // temporary till chest animation is made :)
-    public Sprite openChest;
-    public Sprite original;
     private bool refilled = true;
     private float refillTime = 4f;
 
     void Start()
     {
-        renderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
 
         Transform textTransform = transform.Find("Canvas/InteractText");
         if (textTransform != null)
@@ -43,8 +41,7 @@ public class Chests : MonoBehaviour, IInteractible
 
     void Update()
     {
-        if(!refilled && 
-            fillSlider != null && fillSlider.value < fillSlider.maxValue)
+        if(!refilled && fillSlider != null && fillSlider.value < fillSlider.maxValue)
         {
             fillSlider.value += Time.deltaTime;
         }
@@ -53,17 +50,14 @@ public class Chests : MonoBehaviour, IInteractible
     public void interact() { 
         if(refilled)
         {
-            if (PlayerPocket.instance != null)
+            var pocket = PlayerPocket.instance;
+            if (pocket != null && pocket.items.Count < 2)
             {
-                if (PlayerPocket.instance.items.Count < 2)
+                if (ingredient != null)
                 {
-                    PlayerPocket.instance.AddItem(ingredient);
+                    pocket.AddItem(ingredient);
                     refilled = false;
                     StartCoroutine(RefillTime(refillTime));
-                }
-                else
-                {
-                    Debug.Log("Player Pocket full!");
                 }
             }
         }
@@ -83,19 +77,18 @@ public class Chests : MonoBehaviour, IInteractible
     private IEnumerator RefillTime(float time)
     {
         floatingSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.2f);
-        //fillSlider.gameObject.SetActive(true);
-        //fillSlider.value = 0;
         if (fillSlider != null)
         {
             fillSlider.maxValue = time;
             fillSlider.value = 0f;
             fillSlider.gameObject.SetActive(true);
         }
-        renderer.sprite = openChest;
+        animator.SetBool("Open", true);
+
         yield return new WaitForSeconds(time);
 
         refilled = true;
-        renderer.sprite = original;
+        animator.SetBool("Open", false);
         fillSlider.gameObject.SetActive(false);
         floatingSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
     }

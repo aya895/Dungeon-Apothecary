@@ -14,8 +14,11 @@ public class EnemyStateMachine
     }
     public void ChangeState(EnemyState state)
     {
-        currentState.ExitState();
-        currentState = state;
-        currentState.EnterState();
+        if (currentState != state)
+        {
+            currentState.ExitState();
+            currentState = state;
+            currentState.EnterState();
+        }
     }
 }

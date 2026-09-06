@@ -4,7 +4,6 @@ public class Basket : MonoBehaviour, IDropable
 {
     public GameObject dropText { get; set; }
 
-
     void Start()
     {
         Transform textTransform = transform.Find("Canvas/InteractText");
@@ -17,9 +16,10 @@ public class Basket : MonoBehaviour, IDropable
 
     public void dropItem()
     {
-        if(PlayerPocket.instance.items.Count > 0)
+        var pocket = PlayerPocket.instance;
+        if (pocket.items.Count > 0)
         {
-            PlayerPocket.instance.RemoveItem();
+            pocket.RemoveItem();
         }
     }
 
@@ -32,6 +32,5 @@ public class Basket : MonoBehaviour, IDropable
     {
         dropText.SetActive(false);
     }
-
 
 }

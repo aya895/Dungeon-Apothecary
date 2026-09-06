@@ -7,7 +7,6 @@ public class Doors : MonoBehaviour
 
     void Start()
     {
-
         animator = GetComponent<Animator>();
         collider = GetComponent<Collider2D>();
     }

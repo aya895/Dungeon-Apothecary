@@ -1,12 +1,8 @@
-using System;
 using System.Linq;
 using UnityEngine;
 
 public class CraftingTable : MonoBehaviour, IInteractible
 {
-    private Animator animator;
-    public GameObject interactText { get; set; }
-
     [Header ("ingredients")]
     [SerializeField] private ItemScriptableObject apple;
     [SerializeField] private ItemScriptableObject pear;
@@ -17,6 +13,8 @@ public class CraftingTable : MonoBehaviour, IInteractible
     [SerializeField] private CureScriptableObject frostRemedy;
     [SerializeField] private CureScriptableObject arcaneElixir;
     [SerializeField] private CureScriptableObject emberTonic;
+    public GameObject interactText { get; set; }
+    private Animator animator;
 
     void Start()
     {
@@ -36,44 +34,61 @@ public class CraftingTable : MonoBehaviour, IInteractible
         if (pocket != null)
         {
             // if pocket has apple and blue potion then craft frost remedy & add to pocket 
-            if (pocket.items.Any(i => i && i.name == apple.name) &&
-                pocket.items.Any(i => i && i.name == bluePotion.name) &&
-                apple != null && bluePotion != null)
-            {
-                if (frostRemedy != null)
-                {
-                    pocket.CraftItem(frostRemedy);
-                    animator.SetTrigger("Craft");
-                }
-            }
+            CheckIngredients(apple, bluePotion, frostRemedy);
+            //if (pocket.items.Any(i => i && i.name == apple.name) &&
+            //    pocket.items.Any(i => i && i.name == bluePotion.name) &&
+            //    apple != null && bluePotion != null)
+            //{
+            //    if (frostRemedy != null)
+            //    {
+            //        pocket.CraftItem(frostRemedy);
+            //        animator.SetTrigger("Craft");
+            //    }
+            //}
 
-            // if pocket has pear and orange potion then craft ember tonic & add to pocket 
-            else if (pocket.items.Any(i => i && i.name == pear.name) &&
-                    pocket.items.Any(i => i && i.name == orangePotion.name) &&
-                    pear != null && orangePotion != null)
-            {
-                if (emberTonic != null)
-                {
-                    pocket.CraftItem(emberTonic);
-                    animator.SetTrigger("Craft");
-                }
-            }
+                // if pocket has pear and orange potion then craft ember tonic & add to pocket 
+            CheckIngredients(pear, orangePotion, emberTonic);
+            //else if (pocket.items.Any(i => i && i.name == pear.name) &&
+            //        pocket.items.Any(i => i && i.name == orangePotion.name) &&
+            //        pear != null && orangePotion != null)
+            //{
+            //    if (emberTonic != null)
+            //    {
+            //        pocket.CraftItem(emberTonic);
+            //        animator.SetTrigger("Craft");
+            //    }
+            //}
 
             // if pocket has blue potion and orange potion then craft arcane elixir & add to pocket 
-            else if (pocket.items.Any(i => i && i.name == bluePotion.name) &&
-                    pocket.items.Any(i => i && i.name == orangePotion.name) &&
-                    orangePotion != null && bluePotion != null)
+            CheckIngredients(bluePotion, orangePotion, arcaneElixir);
+            //else if (pocket.items.Any(i => i && i.name == bluePotion.name) &&
+            //        pocket.items.Any(i => i && i.name == orangePotion.name) &&
+            //        orangePotion != null && bluePotion != null)
+            //{
+            //    if (arcaneElixir != null)
+            //    {
+            //        pocket.CraftItem(arcaneElixir);
+            //        animator.SetTrigger("Craft");
+            //    }
+            //}
+        }
+    }
+
+    private void CheckIngredients(ItemScriptableObject item1, ItemScriptableObject item2,
+        CureScriptableObject cure)
+    {
+        var pocket = PlayerPocket.instance;
+        if (pocket != null)
+        {
+            if (pocket.items.Any(i => i && i.name == item1.name) &&
+                pocket.items.Any(i => i && i.name == item2.name) &&
+                item1 != null && item2 != null)
             {
-                if (arcaneElixir != null)
+                if (cure != null)
                 {
-                    pocket.CraftItem(arcaneElixir);
+                    pocket.CraftItem(cure);
                     animator.SetTrigger("Craft");
                 }
-            }
-         
-            else
-            {
-                Debug.Log("Bro thats not a thing to craft ._.");
             }
         }
     }

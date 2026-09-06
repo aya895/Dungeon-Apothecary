@@ -10,12 +10,13 @@ public class AngryState : EnemyState
     {
         enemy.animator.Play("Idle_Angry");
 
-        //// free front of line spot to next enmy
-        var movement = enemy.GetComponent<EnemyMovement>();
-        if (movement != null && SpawnManager.Instance != null)
-        {
-            SpawnManager.Instance.HandleEnemyLine(movement, movement.isRightSide);
-        }
+        // free front of line spot to next enmy
+        //var movement = enemy.GetComponent<EnemyMovement>();
+
+        //if (movement != null)
+        //{
+        //    movement.LeaveLine();
+        //}
     }
 
     public override void ExitState()

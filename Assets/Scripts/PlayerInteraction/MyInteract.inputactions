@@ -57,6 +57,73 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "RecipeMenuToggle",
+            "id": "00ee9424-b917-43ee-8b70-b3a450556ee2",
+            "actions": [
+                {
+                    "name": "RecipeToggle",
+                    "type": "Button",
+                    "id": "157bb7b7-ed58-4b20-91f7-de54a9e8eae1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f46b7887-ba7e-490c-9da1-3d5dee395024",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RecipeToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "PauseScreenToggle",
+            "id": "74e04a5a-d204-4b75-80f5-b2f9f35a4186",
+            "actions": [
+                {
+                    "name": "PauseToggle",
+                    "type": "Button",
+                    "id": "a9e7e288-57ad-4192-86fd-0f62e763f35b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "1eae331a-bb3a-4cfa-abbf-060604e4af58",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9c4375d1-7373-44a8-adc3-f576b56d5bcb",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

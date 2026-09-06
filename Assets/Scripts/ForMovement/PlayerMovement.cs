@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 direction;
     private float speed = 5f;
     private bool flipped = false;
-    private Animator animator;
+    public Animator animator;
 
 
     private void Awake()

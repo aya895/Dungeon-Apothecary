@@ -18,14 +18,22 @@ public class CalmingState : EnemyState
         var aiPath = enemy.GetComponent<Pathfinding.AIPath>();
         if (aiPath != null) aiPath.canMove = false;
 
+        // disable collider
+        var collider = enemy.GetComponent<CircleCollider2D>();
+        if (collider != null) collider.enabled = false;
+
         var movement = enemy.GetComponent<EnemyMovement>();
         //if (movement != null) 
         //{
         //    movement.StopChasing();            
         //}
-        if (movement != null && SpawnManager.Instance != null)
+        //if (movement != null && SpawnManager.Instance != null)
+        //{
+        //    SpawnManager.Instance.HandleEnemyLine(movement, movement.isRightSide);
+        //}
+        if (movement != null)
         {
-            SpawnManager.Instance.HandleEnemyLine(movement, movement.isRightSide);
+            movement.LeaveLine();
         }
     }
 

@@ -3,20 +3,20 @@ using UnityEngine;
 
 public class Traps : MonoBehaviour
 {
+    [SerializeField] private float fireTime = 3f;
+    [SerializeField] private float arrowTime = 4f;
     private Animator animator;
-    private float fireTime = 3f;
-    private float arrowTime = 4f;
 
     private void Start()
     {
         animator = GetComponent<Animator>();
         if (gameObject.name.Contains("Flame"))
         {
-            ThrowFlame();
+            StartCoroutine(FlameTimer(fireTime));
         }
         if (gameObject.name.Contains("Arrow"))
         {
-            ThrowArrow();
+            StartCoroutine(ArrowTimer(arrowTime));
         }
     }
 
