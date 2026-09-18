@@ -13,6 +13,7 @@ public class CraftingTable : MonoBehaviour, IInteractible
     [SerializeField] private CureScriptableObject frostRemedy;
     [SerializeField] private CureScriptableObject arcaneElixir;
     [SerializeField] private CureScriptableObject emberTonic;
+
     public GameObject interactText { get; set; }
     private Animator animator;
 
@@ -33,48 +34,23 @@ public class CraftingTable : MonoBehaviour, IInteractible
         var pocket = PlayerPocket.instance;
         if (pocket != null)
         {
-            // if pocket has apple and blue potion then craft frost remedy & add to pocket 
-            CheckIngredients(apple, bluePotion, frostRemedy);
-            //if (pocket.items.Any(i => i && i.name == apple.name) &&
-            //    pocket.items.Any(i => i && i.name == bluePotion.name) &&
-            //    apple != null && bluePotion != null)
-            //{
-            //    if (frostRemedy != null)
-            //    {
-            //        pocket.CraftItem(frostRemedy);
-            //        animator.SetTrigger("Craft");
-            //    }
-            //}
+            // if pocket has apple and blue potion --> craft frost remedy & add to pocket 
+            if (CheckIngredients(apple, bluePotion, frostRemedy)) return;
 
-                // if pocket has pear and orange potion then craft ember tonic & add to pocket 
-            CheckIngredients(pear, orangePotion, emberTonic);
-            //else if (pocket.items.Any(i => i && i.name == pear.name) &&
-            //        pocket.items.Any(i => i && i.name == orangePotion.name) &&
-            //        pear != null && orangePotion != null)
-            //{
-            //    if (emberTonic != null)
-            //    {
-            //        pocket.CraftItem(emberTonic);
-            //        animator.SetTrigger("Craft");
-            //    }
-            //}
+            // if pocket has pear and orange potion --> craft ember tonic & add to pocket 
+            if (CheckIngredients(pear, orangePotion, emberTonic)) return;
 
-            // if pocket has blue potion and orange potion then craft arcane elixir & add to pocket 
-            CheckIngredients(bluePotion, orangePotion, arcaneElixir);
-            //else if (pocket.items.Any(i => i && i.name == bluePotion.name) &&
-            //        pocket.items.Any(i => i && i.name == orangePotion.name) &&
-            //        orangePotion != null && bluePotion != null)
-            //{
-            //    if (arcaneElixir != null)
-            //    {
-            //        pocket.CraftItem(arcaneElixir);
-            //        animator.SetTrigger("Craft");
-            //    }
-            //}
+            // if pocket has blue potion and orange potion --> craft arcane elixir & add to pocket 
+            if (CheckIngredients(bluePotion, orangePotion, arcaneElixir)) return;
+
+            if (AudioManager.Instance != null && AudioManager.Instance.wrongCure != null)
+            {
+                AudioManager.Instance.PlaySound(AudioManager.Instance.wrongCure, 0.8f);
+            }
         }
     }
 
-    private void CheckIngredients(ItemScriptableObject item1, ItemScriptableObject item2,
+    private bool CheckIngredients(ItemScriptableObject item1, ItemScriptableObject item2,
         CureScriptableObject cure)
     {
         var pocket = PlayerPocket.instance;
@@ -88,9 +64,15 @@ public class CraftingTable : MonoBehaviour, IInteractible
                 {
                     pocket.CraftItem(cure);
                     animator.SetTrigger("Craft");
+                    if (AudioManager.Instance != null && AudioManager.Instance.tableCraft != null)
+                    {
+                        AudioManager.Instance.PlaySound(AudioManager.Instance.tableCraft);
+                    }
+                    return true;
                 }
-            }
+            }          
         }
+        return false;
     }
 
     public void showInteractText()

@@ -1,6 +1,4 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -69,7 +67,7 @@ public class PlayerInteraction : MonoBehaviour
     {
         if(currentDrop != null && currentDrop is Basket basket)
         {
-            basket.dropItem();
+            currentDrop.dropItem();
         }
     }
 }

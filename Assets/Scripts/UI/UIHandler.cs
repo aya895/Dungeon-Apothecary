@@ -4,12 +4,20 @@ using UnityEngine.SceneManagement;
 
 public class UIHandler : MonoBehaviour
 {
+    [Header("Screens")]
     [SerializeField] private GameObject pauseScreen;
     [SerializeField] private GameObject recipeScreen;
+
+    [Header("Hearts")]
     public GameObject[] hearts;
+
+    [Header("Text")]
+    public TextMeshProUGUI scoreText;
+
+    [Header("Items")]
     public GameObject item0;
     public GameObject item1;
-    public TextMeshProUGUI scoreText;
+
     private SpriteRenderer renderer0;
     private SpriteRenderer  renderer1;
 
@@ -37,7 +45,7 @@ public class UIHandler : MonoBehaviour
         }
 
         UpdateHearts();
-        UpdateScore(GameManager.monstersHealed);
+        UpdateScore(GameManager.Instance.monstersHealed);
         pauseScreen.SetActive(false);
         recipeScreen.SetActive(false);
     }
@@ -47,8 +55,6 @@ public class UIHandler : MonoBehaviour
         PlayerPocket.OnItemPicked += UpdateSlots;
         PlayerPocket.OnItemRemoved += RemoveSlots;
         GameManager.OnScoreChanged += UpdateScore;
-        //Enemy.OnPlayerDamaged += HandleHearts;
-        //HealthController.OnTrapTriggered += UpdateHearts;
         HealthController.OnHealthChanged += UpdateHearts;
         GameInputManager.OnPausePressed += TogglePauseScreen;
         GameInputManager.OnRecipePressed += ToggleRecipeMenu;
@@ -59,8 +65,6 @@ public class UIHandler : MonoBehaviour
         PlayerPocket.OnItemPicked -= UpdateSlots;
         PlayerPocket.OnItemRemoved -= RemoveSlots;
         GameManager.OnScoreChanged -= UpdateScore;
-        //Enemy.OnPlayerDamaged -= HandleHearts;
-        //HealthController.OnTrapTriggered -= UpdateHearts;
         HealthController.OnHealthChanged -= UpdateHearts;
         GameInputManager.OnPausePressed -= TogglePauseScreen;
         GameInputManager.OnRecipePressed -= ToggleRecipeMenu;
@@ -162,7 +166,16 @@ public class UIHandler : MonoBehaviour
                 recipeScreen.SetActive(false);
             }
             pauseScreen.SetActive(!active);
-            Time.timeScale = active ? 1f : 0f;
+            AudioManager.Instance.PlaySound(AudioManager.Instance.pageFlip, 0.7f);
+            if (active)
+            {
+                Time.timeScale = 1f;
+            }
+            else
+            {
+                AudioManager.Instance.StopFootsteps();
+                Time.timeScale = 0f;
+            }
         }
     }
 
@@ -174,7 +187,16 @@ public class UIHandler : MonoBehaviour
 
             bool active = recipeScreen.activeSelf;
             recipeScreen.SetActive(!active);
-            Time.timeScale = active ? 1f : 0f;
+            AudioManager.Instance.PlaySound(AudioManager.Instance.pageFlip, 0.7f);
+            if (active)
+            {
+                Time.timeScale = 1f;
+            }
+            else
+            {
+                AudioManager.Instance.StopFootsteps();
+                Time.timeScale = 0f;
+            }
         }
     }
 
@@ -190,11 +212,13 @@ public class UIHandler : MonoBehaviour
             recipeScreen.SetActive(false);
         }
         Time.timeScale = 1f;
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
     }
 
     public void ToMainMenu()
     {
         Time.timeScale = 1f; // reset if fallback happened 
-        SceneManager.LoadScene(1);
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
+        SceneManager.LoadScene(0);
     }
 }

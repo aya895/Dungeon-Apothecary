@@ -5,8 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class GameOverUI : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI scoreText;
     public static event Action OnRetryClicked;
+    [SerializeField] private TextMeshProUGUI scoreText;
 
     void Start()
     {
@@ -17,20 +17,22 @@ public class GameOverUI : MonoBehaviour
     {
         if(scoreText != null)
         {
-            scoreText.text = "Score: " + GameManager.monstersHealed.ToString();
+            scoreText.text = "Score: " + GameManager.Instance.monstersHealed.ToString() +
+                "\nHigh Score: " + GameManager.Instance.LoadHighScore();
         }
-        // load score from json file and display it on the game over screen
     }
 
     public void RetryClicked()
     {
         //almost same as onplayclicked & menu button on pause, but seperating them  is better :)
         OnRetryClicked?.Invoke();
-        SceneManager.LoadScene(0);
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
+        SceneManager.LoadScene(1);
     }
 
     public void ToMainMenu()
     {
-        SceneManager.LoadScene(1);
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
+        SceneManager.LoadScene(0);
     }
 }

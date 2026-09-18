@@ -2,25 +2,13 @@ using UnityEngine;
 
 public class AngryState : EnemyState
 {
-    private float detectionRadius = 6f; // radius to detect player
-
     public AngryState(Enemy enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
+
+    private float detectionRadius = 6f; // radius to detect player
 
     public override void EnterState()
     {
         enemy.animator.Play("Idle_Angry");
-
-        // free front of line spot to next enmy
-        //var movement = enemy.GetComponent<EnemyMovement>();
-
-        //if (movement != null)
-        //{
-        //    movement.LeaveLine();
-        //}
-    }
-
-    public override void ExitState()
-    {
     }
 
     public override void UpdateState()

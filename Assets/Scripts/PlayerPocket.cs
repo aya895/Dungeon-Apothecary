@@ -10,7 +10,6 @@ public class PlayerPocket : MonoBehaviour
     public static event Action OnItemPicked;
     public static event Action OnItemRemoved;
 
-    [SerializeField]
     public List<ItemScriptableObject> items = new List<ItemScriptableObject>(); 
 
     private void Awake()

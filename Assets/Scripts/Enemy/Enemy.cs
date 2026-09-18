@@ -2,21 +2,30 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Enemy : MonoBehaviour, IInteractible
+public class Enemy : MonoBehaviour
 {
+    // needed events
     public static event Action<Transform> OnPlayerDamaged;
     public static event Action OnMonsterHealed;
     public static event Action OnMonsterTrapDeath;
 
+    [Header("Particles")]
+    [SerializeField]private ParticleSystem scoreDecrease;
 
-    // all public for other scripts to access
-    public GameObject interactText { get; set; }
+    // from here all public so other scripts could access
+    public ParticleSystem smokeParticle;
+    public ParticleSystem healParticle;
+    public ParticleSystem scoreIncrease;
+
+    [Header("Visuals")]
     public Slider patienceSlider;
     public Image floatingCure;
 
+    [Header("Leave None")]
     public EnemyStateMachine stateMachine;
     public Animator animator;
     public EnemyMovement movement;
+    public Rigidbody2D rb;
 
     //enemy states instances
     public WaitingState waitState { get; set; }
@@ -29,6 +38,7 @@ public class Enemy : MonoBehaviour, IInteractible
     {
         animator = GetComponent<Animator>();
         movement = GetComponent<EnemyMovement>();
+        rb = GetComponent<Rigidbody2D>();
 
         stateMachine = new EnemyStateMachine();
 
@@ -49,17 +59,6 @@ public class Enemy : MonoBehaviour, IInteractible
         EnemyMovement.OnMonsterArrived -= InitState;
     }
 
-    void Start()
-    {
-        Transform textTransform = transform.Find("Canvas/InteractText");
-        if (textTransform != null)
-        {
-            interactText = textTransform.gameObject;
-            interactText.SetActive(false);
-
-        }
-    }
-
     void Update()
     {
         if (stateMachine != null && stateMachine.currentState != null)
@@ -70,93 +69,23 @@ public class Enemy : MonoBehaviour, IInteractible
 
     public virtual void interact()
     {
+        if (stateMachine == null || stateMachine.currentState == null) return;
+
         if (PlayerPocket.instance != null && stateMachine.currentState != calmState && stateMachine.currentState != exitState
             && stateMachine.currentState != angryState) {
 
             var pocket = PlayerPocket.instance;
             string monsterName = gameObject.name.Replace("(Clone)", "").Trim(); // removing the (clone) in enemy name for efficient comparing 
 
-            //// giving frost remedy to monster 1
-            //if (pocket.items.Any(i => i && i == frostRemedy))
-            //{
-            //    if (frostRemedy.requiredFor == monsterName)
-            //    {
-            //        Debug.Log("Enemy healed");
-            //        pocket.RemoveSpecific(frostRemedy);
-            //        stateMachine.ChangeState(calmState);
-            //        OnMonsterHealed?.Invoke();
-            //    }
-            //    else
-            //    {
-            //        // damage player then leave
-            //        Debug.Log("opps! wrong cure");
-            //        stateMachine.ChangeState(angryState);
-            //        OnPlayerDamaged?.Invoke();
-            //        //stateMachine.ChangeState(exitState);
-            //    }
-            //}
-
-            //// giving ember tonic to monster 2
-            //else if (pocket.items.Any(i => i && i == emberTonic))
-            //{
-            //    if (emberTonic.requiredFor == monsterName)
-            //    {
-            //        Debug.Log("Enemy healed");
-            //        pocket.RemoveSpecific(emberTonic);
-            //        stateMachine.ChangeState(calmState);                    
-            //        OnMonsterHealed?.Invoke();
-            //    }
-            //    else
-            //    {
-            //        // damage player then leave
-            //        Debug.Log("opps! wrong cure");
-            //        stateMachine.ChangeState(angryState);
-            //        OnPlayerDamaged?.Invoke();
-            //        //stateMachine.ChangeState(exitState);
-            //    }
-            //}
-
-            //// giving arcane elixir to monster 3
-            //else if (pocket.items.Any(i => i && i == arcaneElixir))
-            //{
-            //    if (arcaneElixir.requiredFor == monsterName)
-            //    {
-            //        Debug.Log("Enemy healed");
-            //        pocket.RemoveSpecific(arcaneElixir);
-            //        stateMachine.ChangeState(calmState);                    
-            //        OnMonsterHealed?.Invoke();
-            //    }
-            //    else
-            //    {
-            //        // damage player then leave
-            //        Debug.Log("opps! wrong cure");
-            //        stateMachine.ChangeState(angryState);
-            //        OnPlayerDamaged?.Invoke();
-            //        //stateMachine.ChangeState(exitState);
-            //    }
-
-            //}
-            //else
-            //{
-            //    // pocket empty from cures
-            //    // angry state
-            //    Debug.Log("pocket empty!!");
-            //    stateMachine.ChangeState(angryState);
-            //    OnPlayerDamaged?.Invoke();
-            //}
-
-
             bool isHealed = HealMonster(monsterName, pocket);
 
             if (isHealed)
             {
-                Debug.Log("Enemy healed");
                 stateMachine.ChangeState(calmState);
                 OnMonsterHealed?.Invoke();
             }
             else
             {
-                Debug.Log("Wrong cure!!");
                 OnPlayerDamaged?.Invoke(transform);
                 if (stateMachine.currentState != chaseState)
                 {
@@ -184,31 +113,52 @@ public class Enemy : MonoBehaviour, IInteractible
         }
     }
 
-    public void showInteractText()
-    {
-        interactText.SetActive(true);
-    }
-
-    public void hideInteractText()
-    {
-        interactText.SetActive(false);
-    }
-
     void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            interact();
+        }
+
         if (collision.gameObject.CompareTag("Exit_Door") && 
             stateMachine.currentState == exitState)
         {
             Destroy(gameObject);
-            // add a particle
+            AudioManager.Instance.PlaySound(AudioManager.Instance.doorShut, 0.6f);
         }
+
 
         if (collision.gameObject.CompareTag("Traps"))
         {
-            Destroy(gameObject);
+            // play particles
+            if (smokeParticle != null)
+            {
+                smokeParticle.transform.SetParent(null); // Detach from parent
+                smokeParticle.Play();
+            }
+
+            if (scoreDecrease != null)
+            {
+                scoreDecrease.transform.SetParent(null);
+                scoreDecrease.Play();
+            }
+
+            // trap sfx
+            if (collision.gameObject.name.Contains("Flames"))
+            {
+                AudioManager.Instance.PlaySound(AudioManager.Instance.flameTrap, 0.8f);
+            }
+            else if (collision.gameObject.name.Contains("Arrows"))
+            {
+                AudioManager.Instance.PlaySound(AudioManager.Instance.arrowTrap, 0.8f);
+            }
+
+            // enemy destroy & sfx
+            AudioManager.Instance.PlaySound(AudioManager.Instance.monsterDeath, 0.7f);
             OnMonsterTrapDeath?.Invoke();
-            // add a different particle 
+            Destroy(gameObject);
         }
+
     }
 
     // Decrement the chasingEnemies count when the enemy is destroyed

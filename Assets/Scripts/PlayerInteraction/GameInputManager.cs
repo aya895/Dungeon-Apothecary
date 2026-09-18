@@ -2,17 +2,16 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 public class GameInputManager : MonoBehaviour
 {
     public static GameInputManager Instance { get; private set; }
-    private MyInteract interact;
 
     public static event Action OnInteract;
     public static event Action OnDrop;
     public static event Action OnRecipePressed;
     public static event Action OnPausePressed;
 
+    private MyInteract interact;
 
     void Awake()
     {

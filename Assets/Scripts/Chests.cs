@@ -12,15 +12,20 @@ public enum ChestType
 
 public class Chests : MonoBehaviour, IInteractible
 {
-    public GameObject interactText { get; set; }
+    [Header("Chest")]
     [SerializeField] private ChestType type;
     [SerializeField] private ItemScriptableObject ingredient;
+    [SerializeField] private float refillTime = 4f;
+
+    [Header("Visuals")]
     [SerializeField] private GameObject floatingSprite;
     [SerializeField] private Slider fillSlider;
+    [SerializeField] private ParticleSystem fillParticle;
+
+    public GameObject interactText { get; set; }
     private Animator animator;
 
     private bool refilled = true;
-    private float refillTime = 4f;
 
     void Start()
     {
@@ -63,17 +68,6 @@ public class Chests : MonoBehaviour, IInteractible
         }
     }
 
-    public void showInteractText()
-    {
-        interactText.SetActive(true);
-    }
-
-    public void hideInteractText()
-    {
-        interactText.SetActive(false);
-    }
-
-
     private IEnumerator RefillTime(float time)
     {
         floatingSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.2f);
@@ -83,6 +77,7 @@ public class Chests : MonoBehaviour, IInteractible
             fillSlider.value = 0f;
             fillSlider.gameObject.SetActive(true);
         }
+        AudioManager.Instance.PlaySound(AudioManager.Instance.chestOpen, 0.7f);
         animator.SetBool("Open", true);
 
         yield return new WaitForSeconds(time);
@@ -91,5 +86,22 @@ public class Chests : MonoBehaviour, IInteractible
         animator.SetBool("Open", false);
         fillSlider.gameObject.SetActive(false);
         floatingSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
+
+        yield return new WaitForSeconds(0.5f); // exception for chest close animation to finish
+
+        AudioManager.Instance.PlaySound(AudioManager.Instance.chestClose, 0.7f);
+        if (fillParticle != null)
+        {
+            Instantiate(fillParticle, transform.position, Quaternion.identity);
+        }
+    }
+    public void showInteractText()
+    {
+        interactText.SetActive(true);
+    }
+
+    public void hideInteractText()
+    {
+        interactText.SetActive(false);
     }
 }

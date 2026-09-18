@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class EnemyStateMachine
 {
     public static EnemyStateMachine Instance { get; private set; }

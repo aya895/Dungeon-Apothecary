@@ -1,4 +1,3 @@
-using Unity.Properties;
 using UnityEngine;
 
 public interface IInteractible

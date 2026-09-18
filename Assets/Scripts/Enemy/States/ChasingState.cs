@@ -3,25 +3,27 @@ using Pathfinding;
 
 public class ChasingState : EnemyState
 {
-    private float chaseRadius = 8f;
-    private bool hasExitedChase = false; // chase cannot happen if in exit chase
-
+    public ChasingState(Enemy enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
     private AIPath aiPath;
     private AIDestinationSetter destinationSetter;
+    private EnemyMovement movement;
 
-    public ChasingState(Enemy enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
+    private float chaseRadius = 8f;
+    private bool hasExitedChase = false; // chase cannot happen if in exit chase
 
     public override void EnterState()
     {
         enemy.animator.Play("Walk_Angry");
         hasExitedChase = false;
         EnemyStateMachine.chasingEnemies++;
+        AudioManager.Instance.PlaySound(AudioManager.Instance.monsterGrowl, 0.3f);
 
         // free the line slot in queue
-        var movement = enemy.GetComponent<EnemyMovement>();
+        movement = enemy.GetComponent<EnemyMovement>();
         if (movement != null)
         {
             movement.LeaveLine();
+            //movement.wasChasing = true;
         }
 
         // Get A* Pathfinding Components
@@ -72,6 +74,7 @@ public class ChasingState : EnemyState
             if (!hasExitedChase)
             {
                 hasExitedChase = true;
+                movement.wasChasing = true;
                 enemyState.ChangeState(enemy.angryState);
             }
         }

@@ -14,11 +14,17 @@ public class MenuUIHandler : MonoBehaviour
 {
     public static event Action OnPlayClicked;
 
+    [Header("Screens")]
     [SerializeField] private GameObject controlsScreen;
-    [SerializeField] private TextMeshProUGUI highScoreText;
-    [SerializeField] private Button musicButton;
 
-    public List<Sprite> volumeImages;
+    [Header("Text")]
+    [SerializeField] private TextMeshProUGUI highScoreText;
+
+    [Header("Music button")]
+    [SerializeField] private Button musicButton;
+    [SerializeField] private Image musicButtonImage;
+    [SerializeField] private List<Sprite> volumeImages;
+
 
     private void OnEnable()
     {
@@ -37,18 +43,25 @@ public class MenuUIHandler : MonoBehaviour
             UpdateHighScore(highScore);
         }
         controlsScreen.SetActive(false);
-        //musicButton.image.sprite = volumeImages[0];
-        // AudioManager.Instance.SetVolume(true);
+    }
+
+    void Start()
+    {
+        musicButtonImage.sprite = volumeImages[0];
+        AudioManager.Instance.PlayMusic();
     }
 
     public void PlayClicked()
     {
         OnPlayClicked?.Invoke();
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(1);
+        AudioManager.Instance.MuteMusic();
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
     }
 
     public void QuitClicked()
     {
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.ExitPlaymode();
 #else
@@ -58,29 +71,33 @@ public class MenuUIHandler : MonoBehaviour
 
     public void ControlsClicked()
     {
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
         if (controlsScreen != null)
         {
             bool active = controlsScreen.activeSelf;
             controlsScreen.SetActive(!active);
+            AudioManager.Instance.PlaySound(AudioManager.Instance.pageFlip, 0.7f);
         }
     }
 
     public void VolumeClicked()
     {
-        // Toggle volume on/off and update the UI images accordingly
-        if (volumeImages != null && musicButton != null)
+        AudioManager.Instance.PlaySound(AudioManager.Instance.buttonClick);
+        if (volumeImages != null && musicButtonImage != null)
         {
-            //bool isMuted = AudioManager.Instance.IsMuted();
-            //if(isMuted)
-            //{
-            //    //play audio
-            //    musicButton.image.sprite = volumeImages[0];
-            //}
-            //else
-            //{
-            //    // mute audio
-            //    musicButton.image.sprite = volumeImages[1];
-            //}
+            bool isStopped = AudioManager.Instance.IsMusicStopped();
+            if (isStopped && musicButtonImage != null)
+            {
+                //play audio
+                musicButtonImage.sprite = volumeImages[0];
+                AudioManager.Instance.ResumeMusic();
+            }
+            else
+            {
+                // mute audio
+                musicButtonImage.sprite = volumeImages[1];
+                AudioManager.Instance.stopMusic();
+            }
         }
     }
 

@@ -3,22 +3,20 @@ using UnityEngine.UI;
 
 public class WaitingState : EnemyState
 {
+    public WaitingState(Enemy enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
+
+    private Image sliderFillImage;
     private float maxPatience;
     private float currentPatience;
     private bool hasTransitioned = false;
-    private Image sliderFillImage;
-
-    public WaitingState(Enemy enemy, EnemyStateMachine stateMachine): base(enemy, stateMachine) { }
 
     public override void EnterState()
     {
         hasTransitioned = false;
         enemy.animator.Play("Idle");
-        //maxPatience = 20f;
 
-        maxPatience = GameManager.patienceTimer;
+        maxPatience = GameManager.Instance.patienceTimer;
         currentPatience = maxPatience;
-        Debug.Log($"Enemy Spawned! Patience set to: {maxPatience}");
         enemy.floatingCure.gameObject.SetActive(true);
 
         if (enemy.patienceSlider != null)
@@ -38,7 +36,7 @@ public class WaitingState : EnemyState
 
     public override void ExitState()
     {
-            enemy.patienceSlider.gameObject.SetActive(false);
+        enemy.patienceSlider.gameObject.SetActive(false);
     }
 
     public override void UpdateState()
@@ -51,10 +49,6 @@ public class WaitingState : EnemyState
             if (enemy.patienceSlider != null)
             {
                 enemy.patienceSlider.value = currentPatience;
-                //if (enemy.patienceSlider.value <= maxPatience / 3)
-                //{
-                //    enemy.patienceSlider.fillRect.GetComponent<Image>().color = Color.red;
-                //}
                 if (currentPatience <= maxPatience / 3f && sliderFillImage != null)
                 {
                     sliderFillImage.color = Color.red;
@@ -66,9 +60,6 @@ public class WaitingState : EnemyState
                 hasTransitioned = true;
                 enemyState.ChangeState(enemy.angryState);
             }
-            
         }
-
     }
-
 }

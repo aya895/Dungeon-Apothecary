@@ -20,6 +20,7 @@ public class Basket : MonoBehaviour, IDropable
         if (pocket.items.Count > 0)
         {
             pocket.RemoveItem();
+            AudioManager.Instance.PlaySound(AudioManager.Instance.itemDropped, 0.7f);
         }
     }
 
