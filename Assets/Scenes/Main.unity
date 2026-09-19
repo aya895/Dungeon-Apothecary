@@ -1499,7 +1499,7 @@ MonoBehaviour:
   fireTime: 3
   arrowTime: 4
   alertParticle: {fileID: 4753848370153810770, guid: 173612a8c1fc4ff46bd6dbfdff1c8244, type: 3}
-  trapsType: 0
+  trapsType: 1
 --- !u!1 &163332374
 GameObject:
   m_ObjectHideFlags: 0
@@ -2530,7 +2530,7 @@ Tilemap:
       - {fileID: -2568903973227165884, guid: 62b759d37dcac9941bfc5d00430b14a7, type: 3}
       - {fileID: -6881140925931966270, guid: 7ac2001a22a19874196ecc2ee0a670fc, type: 3}
       - {fileID: -3778551003262922573, guid: 2d23ca1e4919b954b943a01e886c844e, type: 3}
-      m_AnimationSpeed: 6.0000005
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 12, y: 1, z: 0}
@@ -2541,7 +2541,7 @@ Tilemap:
       - {fileID: -2568903973227165884, guid: 62b759d37dcac9941bfc5d00430b14a7, type: 3}
       - {fileID: -6881140925931966270, guid: 7ac2001a22a19874196ecc2ee0a670fc, type: 3}
       - {fileID: -3778551003262922573, guid: 2d23ca1e4919b954b943a01e886c844e, type: 3}
-      m_AnimationSpeed: 6.0000005
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 14, y: 1, z: 0}
@@ -2563,7 +2563,7 @@ Tilemap:
       - {fileID: -4506065253989712803, guid: 4f02fface338e6146a4e10aa99042d4b, type: 3}
       - {fileID: -146199373820657052, guid: 32a387ee4288c6743a65cf9e5a2a872f, type: 3}
       - {fileID: -6514142175908166047, guid: a7cb6ae75cf907f4a83fddfedb247751, type: 3}
-      m_AnimationSpeed: 6
+      m_AnimationSpeed: 6.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 9, y: 2, z: 0}
@@ -2629,7 +2629,7 @@ Tilemap:
       - {fileID: -2227196316060516588, guid: b83bdd6f6860d6b4f9fb49c59fdb3fdf, type: 3}
       - {fileID: -7249384406514380535, guid: 07f6e0a7998cf3647ae63e43eb386b3d, type: 3}
       - {fileID: -5969605431610756710, guid: 6d90412b68e9b724ba65537090c7eeaf, type: 3}
-      m_AnimationSpeed: 6.0000005
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -4, y: 9, z: 0}
@@ -2640,7 +2640,7 @@ Tilemap:
       - {fileID: -2568903973227165884, guid: 62b759d37dcac9941bfc5d00430b14a7, type: 3}
       - {fileID: -6881140925931966270, guid: 7ac2001a22a19874196ecc2ee0a670fc, type: 3}
       - {fileID: -3778551003262922573, guid: 2d23ca1e4919b954b943a01e886c844e, type: 3}
-      m_AnimationSpeed: 6
+      m_AnimationSpeed: 6.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 3, y: 9, z: 0}
@@ -2651,7 +2651,7 @@ Tilemap:
       - {fileID: -2568903973227165884, guid: 62b759d37dcac9941bfc5d00430b14a7, type: 3}
       - {fileID: -6881140925931966270, guid: 7ac2001a22a19874196ecc2ee0a670fc, type: 3}
       - {fileID: -3778551003262922573, guid: 2d23ca1e4919b954b943a01e886c844e, type: 3}
-      m_AnimationSpeed: 6
+      m_AnimationSpeed: 6.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 5, y: 9, z: 0}
@@ -4384,9 +4384,9 @@ MonoBehaviour:
   - {fileID: 1162317941}
   - {fileID: 47606724}
   - {fileID: 1354332487}
+  scoreText: {fileID: 286923706}
   item0: {fileID: 92665731}
   item1: {fileID: 1845199121}
-  scoreText: {fileID: 286923706}
 --- !u!4 &551583284
 Transform:
   m_ObjectHideFlags: 0
@@ -5180,7 +5180,7 @@ MonoBehaviour:
   fireTime: 3
   arrowTime: 4
   alertParticle: {fileID: 4753848370153810770, guid: 173612a8c1fc4ff46bd6dbfdff1c8244, type: 3}
-  trapsType: 0
+  trapsType: 1
 --- !u!1 &663563645
 GameObject:
   m_ObjectHideFlags: 0

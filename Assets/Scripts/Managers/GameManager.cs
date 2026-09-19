@@ -84,12 +84,12 @@ public class GameManager : MonoBehaviour
 
         if (monstersHealed % 5 == 0 && spawnTime > minSpawnTime)
         {
-            spawnTime--;
+            spawnTime -= 2;
         }
 
         if (monstersHealed % 3 == 0 && patienceTimer > minPatienceTimer)
         {
-            patienceTimer--;
+            patienceTimer -= 2;
         }
     }
 

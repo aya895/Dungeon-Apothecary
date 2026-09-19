@@ -33,13 +33,13 @@ public class Traps : MonoBehaviour
 
     private void ThrowFlame()
     {
-        animator.SetTrigger("Fire");
+        animator.SetTrigger("FireFlame");
         StartCoroutine(ThrowTrap(fireTime));
     }
 
     private void ThrowArrow()
     {
-        animator.SetTrigger("Fire");
+        animator.SetTrigger("FireArrow");
         StartCoroutine(ThrowTrap(arrowTime));
     }
 
